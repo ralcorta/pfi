@@ -23,7 +23,7 @@ services:
       # Email Configuration (Resend.com)
       - EMAIL_ENABLED=true
       - EMAIL_FROM_ADDRESS=onboarding@resend.dev
-      - RESEND_API_KEY=re_byHwbEM6_EzJE1EazpsaierfrAGPaJe7p
+      - RESEND_API_KEY=re_GU5gxviV_Kjwhb6pvvjoGviNXnjfj5MeK
       - BASE_URL=http://localhost:8080
       - DASHBOARD_URL=http://localhost:5173
       - JWT_SECRET_KEY=your-secret-key-change-in-production-please-use-strong-secret-key-here

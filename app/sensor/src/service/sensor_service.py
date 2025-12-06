@@ -84,6 +84,8 @@ class SensorService:
                         inner = bytes(vx.payload)
                         vni = int(vx.vni)                        
                         await self._add_packet_to_buffer(inner, vni)
+                    except Exception as e:
+                        continue
                         
                 except BlockingIOError:
                     await asyncio.sleep(0.1)
