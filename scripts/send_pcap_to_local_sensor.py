@@ -94,7 +94,7 @@ def extract_ethernet_packet(packet):
 
 
 def send_pcap_to_sensor(pcap_file: str, sensor_host: str = "localhost", 
-                       sensor_port: int = 4789, vni: int = 3000, 
+                       sensor_port: int = 4789, vni: int = 3001, 
                        delay: float = 0.0, loop: int = 1):
     """
     Lee un archivo PCAP y envía los paquetes al sensor local encapsulados en VXLAN
@@ -103,7 +103,7 @@ def send_pcap_to_sensor(pcap_file: str, sensor_host: str = "localhost",
         pcap_file: Ruta al archivo PCAP
         sensor_host: Host del sensor (default: localhost)
         sensor_port: Puerto del sensor (default: 4789)
-        vni: Virtual Network Identifier (default: 3000)
+        vni: Virtual Network Identifier (default: 3001)
         delay: Delay entre paquetes en segundos (default: 0.0)
         loop: Número de veces a repetir el PCAP (default: 1)
     """
@@ -239,8 +239,8 @@ Ejemplos:
     parser.add_argument(
         "--vni",
         type=int,
-        default=3000,
-        help="Virtual Network Identifier (default: 3000)"
+        default=3001,
+        help="Virtual Network Identifier (default: 3001)"
     )
     
     parser.add_argument(

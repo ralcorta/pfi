@@ -211,6 +211,7 @@ class SensorService:
                     try:
                         is_new_infected_ip = not detection_db.has_detection_for_ip(vni, src_ip)
                         
+                        print(f"Before saving in DynamoDB")
                         detection_db.put_detection(detection_data)
                         print(f"Detection saved in DynamoDB")
                         
@@ -228,6 +229,7 @@ class SensorService:
                                         'protocol': protocol_name,
                                         'timestamp': detection_data.get('timestamp')
                                     }
+                                    print()
                                     email_service.send_malware_alert_email(
                                         to_email=user.email,
                                         vni=vni,
