@@ -293,6 +293,9 @@ _adversarial-step4-retrain-adversarial:
 _adversarial-step5-reinforcement-learning:
 	@cd models/training/adversarial-reinforcement && poetry run python 1_adversarial_reinforcement.py
 
+.PHONY: demo
+demo:
+	python scripts/send_pcap_to_local_sensor.py models/data/Malware/Ransomware.pcap
 
 # Comando por defecto
 .DEFAULT_GOAL := help

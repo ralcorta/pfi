@@ -51,22 +51,22 @@ services:
     networks:
       - sensor-network
 
-  traffic-generator:
-    build:
-      context: .
-      dockerfile: dockerfile
-    container_name: traffic-generator
-    command: ["poetry", "run", "python", "scripts/minimal_test.py"]
-    environment:
-      - SENSOR_HOST=sensor-app
-      - SENSOR_PORT=4789
-    volumes:
-      - ./app:/app/app
-      - ./scripts:/app/scripts
-    depends_on:
-      - sensor-app
-    networks:
-      - sensor-network
+  # traffic-generator:
+  #   build:
+  #     context: .
+  #     dockerfile: dockerfile
+  #   container_name: traffic-generator
+  #   command: ["poetry", "run", "python", "scripts/minimal_test.py"]
+  #   environment:
+  #     - SENSOR_HOST=sensor-app
+  #     - SENSOR_PORT=4789
+  #   volumes:
+  #     - ./app:/app/app
+  #     - ./scripts:/app/scripts
+  #   depends_on:
+  #     - sensor-app
+  #   networks:
+  #     - sensor-network
 
 networks:
   sensor-network:
